@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export default function () {
+export default function addUser() {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [email, setEmail] = useState("");

@@ -13,11 +13,11 @@ export default async function Page({ params }) {
     <div>
       <h1>User Details </h1>
 
-      <p>{getUsers.name}</p>
-      <p>{getUsers.age}</p>
+      <p>Name : {getUsers.name}</p>
+      <p>Age : {getUsers.age}</p>
 
-      <p>{getUsers.city}</p>
-      <p>{getUsers.email}</p>
+      <p>City : {getUsers.city}</p>
+      <p>Email ID : {getUsers.email}</p>
     </div>
   );
 }

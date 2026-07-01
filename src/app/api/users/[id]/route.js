@@ -12,11 +12,39 @@ export async function GET(request, { params }) {
     { status: 200 },
   );
 }
-export async function PUT(request, content) {
+export async function PUT(request, { params }) {
   let payload = await request.json();
-  payload.id = await content.params.id;
+  payload.id = await params.id;
 
-  console.log(payload);
+  if (!payload.name || !payload.age || !payload.email) {
+    return NextResponse.json(
+      {
+        result: "Request data is not valid",
+        success: false,
+      },
+      { status: 400 },
+    );
+  }
+  return NextResponse.json({ result: payload, success: true });
+}
+export async function DELETE(request, { params }) {
+  const { id } = await params;
 
-  return NextResponse.json({ result: "true", data: payload });
+  if (id) {
+    return NextResponse.json(
+      {
+        result: "User deleted",
+        success: true,
+      },
+      { status: 200 },
+    );
+  }
+
+  return NextResponse.json(
+    {
+      result: "User not deleted. There is some error.",
+      success: false,
+    },
+    { status: 400 },
+  );
 }
